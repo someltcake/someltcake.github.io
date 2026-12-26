@@ -1,13 +1,20 @@
+/* palette sampled live from ranasbites.com (computed styles, Dec 2026):
+   text #545454, bg #ffffff, soft tint #f9eaf2, accent-1 pink #ec3493,
+   accent-2 amber #fcb31b, footer #fafafa */
 :root {
   --white: #ffffff;
-  --green: #00211a;
-  --green-soft: #00211a;
-  --lilac: #e2c9ee;
-  --purple: #43234c;
-  --mint: #d4eade;
-  --gray-bg: #f4f4f2;
-  --ink-soft: #00211a;
-  --line: #e8eae8;
+  --ink: #545454;
+  --green: #545454;
+  --green-soft: #626262;
+  --pink: #ec3493;
+  --pink-strong: #c21a6f;
+  --amber: #fcb31b;
+  --lilac: #ec3493;
+  --purple: #ffffff;
+  --mint: #fafafa;
+  --gray-bg: #f9eaf2;
+  --ink-soft: #626262;
+  --line: #ececec;
   --serif: 'Amiri', 'Times New Roman', serif;
   --sans: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
 }
@@ -75,7 +82,7 @@ img { display: block; max-width: 100%; }
 }
 .nav {
   display: flex;
-  gap: 15px;
+  gap: 13px;
   margin-inline-start: auto;
   overflow-x: auto;
   scrollbar-width: none;
@@ -84,7 +91,7 @@ img { display: block; max-width: 100%; }
 .nav a {
   color: var(--green);
   text-decoration: none;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 700;
   white-space: nowrap;
   transition: opacity 0.15s;
@@ -622,3 +629,130 @@ img { display: block; max-width: 100%; }
 /* whatsapp icon inside buttons */
 .card-link { display: inline-flex; align-items: center; gap: 6px; }
 .wa-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+
+/* ===== Rana's Bites palette mapping (surfaces that carry white text use
+   the deepened pink #c21a6f so the text stays readable at small sizes) ===== */
+.announce { background: var(--pink-strong); color: #fff; }
+.pill { background: var(--pink-strong); color: #fff; }
+.wa-btn { background: var(--pink-strong); color: #fff; }
+.card-link { background: var(--pink-strong); color: #fff; }
+.badge.real { background: var(--pink-strong); color: #fff; }
+.badge.idea { background: var(--amber); color: #3a3a3a; }
+.text-link { color: var(--pink-strong); }
+.nav a:hover { opacity: 1; color: var(--pink-strong); }
+.footer-col a:hover { color: var(--pink-strong); }
+.fb-link a { color: var(--pink-strong); }
+.step-num { border-color: var(--pink); color: var(--pink-strong); }
+.detail-points li::before { background: var(--pink); }
+.filling-chips span { background: var(--gray-bg); color: var(--pink-strong); }
+.warning-note { background: var(--gray-bg); color: var(--ink); }
+.warning-note strong { color: var(--pink-strong); }
+.pay-number { border-color: var(--pink-strong); background: #fdf0f7; }
+.pay-number .num { color: var(--pink-strong); }
+.copy-tag { color: var(--pink-strong); background: #fbe0ee; }
+.footer { background: var(--mint); border-top: 1px solid var(--line); }
+.footer-bottom { border-top-color: var(--line); }
+.card:hover .card-body h3 { color: var(--pink-strong); }
+.detail-close:hover { background: var(--pink-strong); color: #fff; }
+.detail-close { border-color: var(--pink-strong); color: var(--pink-strong); }
+
+/* ===== offers / packages section ===== */
+.offers { padding-bottom: 26px; }
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px 22px;
+  margin-top: 12px;
+}
+@media (max-width: 1000px) { .offers-grid { grid-template-columns: repeat(2, 1fr); } }
+.offer-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px 22px 22px;
+  box-shadow: 0 10px 26px rgba(236, 52, 147, 0.07);
+}
+.offer-ribbon {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 22px;
+  transform: translateY(-50%);
+  background: var(--amber);
+  color: #3a3a3a;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.5px;
+  padding: 5px 18px;
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+.offer-tier {
+  font-family: var(--serif);
+  font-size: 1.34rem;
+  font-weight: 700;
+  color: var(--green);
+  margin: 6px 0 14px;
+  line-height: 1.4;
+}
+.offer-list {
+  list-style: none;
+  flex: 1;
+  margin: 0 0 16px;
+}
+.offer-list li {
+  position: relative;
+  padding-inline-start: 20px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  margin-bottom: 9px;
+  line-height: 1.6;
+}
+.offer-list li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 3px;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pink);
+}
+.offer-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  border-top: 1px dashed #f2d6e6;
+  padding-top: 14px;
+  margin-bottom: 16px;
+}
+.offer-price .amount {
+  font-family: var(--serif);
+  font-size: 1.95rem;
+  font-weight: 700;
+  color: var(--pink-strong);
+  line-height: 1;
+}
+.offer-price .cur { font-weight: 700; color: var(--pink-strong); font-size: 0.95rem; }
+.offer-price .was {
+  margin-inline-start: 4px;
+  color: #767676;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+.offer-cta { width: 100%; justify-content: center; font-size: 0.88rem; padding: 11px 14px; }
+.offers-note {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  margin: 26px auto 0;
+  max-width: 660px;
+}
+@media (max-width: 860px) {
+  .offers-grid { grid-template-columns: 1fr; gap: 22px; }
+  .offer-price .amount { font-size: 1.7rem; }
+}
