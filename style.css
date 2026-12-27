@@ -689,6 +689,14 @@ img { display: block; max-width: 100%; }
   border-radius: 999px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
 }
+.offer-photo {
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--gray-bg);
+  aspect-ratio: 2 / 3;
+  margin-bottom: 16px;
+}
+.offer-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .offer-tier {
   font-family: var(--serif);
   font-size: 1.34rem;
